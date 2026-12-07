@@ -17,14 +17,14 @@
 /* Même charte que les autres applis : vert = intervalles, bleu = notes (croix), violet = interface. */
 :root{
   --paper:#10151c; --sheet:#19202a; --ink:#e6ecf3; --muted:#9aa8b8; --line:#2e3946;
-  --accent:#b3a9f4; --accent-soft:#2a2848; --red:#ff7a6b; --green:#6fd08a; --cross:#8fa8ff; --done:#6fd08a;
+  --accent:#b3a9f4; --accent-soft:#2a2848; --red:#ff7a6b; --green:#6fd08a; --cross:#8fa8ff; --done:#6fd08a; --ivl:#e6ecf3; --hl:#b3a9f4; --hltxt:#10151c;
   --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --chord:Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
   color-scheme: dark;
 }
 :root[data-theme="light"]{
   --paper:#e7eaee; --sheet:#f4f5f7; --ink:#1c2633; --muted:#556375; --line:#c7cfd8;
-  --accent:#4f43a3; --accent-soft:#e2dff5; --red:#b53526; --green:#1e8a3c; --cross:#1f3fa8; --done:#1e8a3c;
+  --accent:#4f43a3; --accent-soft:#e2dff5; --red:#b53526; --green:#1e8a3c; --cross:#1f3fa8; --done:#1e8a3c; --ivl:#1c2633; --hl:#4f43a3; --hltxt:#ffffff;
   color-scheme: light;
 }
 *{box-sizing:border-box}
@@ -81,7 +81,7 @@ a{color:var(--accent)}
   <div class="row" style="gap:8px;justify-content:flex-end">
     <button id="bInstall" class="primary">📲 Installer l'appli</button>
     <button id="bShare">📤 Partager</button>
-    <button id="theme" title="Thème clair / sombre">◐</button>
+    <button id="theme" title="Thème clair / sombre">☀ Clair</button>
   </div>
 </header>
 
@@ -166,7 +166,7 @@ a{color:var(--accent)}
   <br>Le micro sert seulement à mesurer la hauteur, sur l'appareil : rien n'est enregistré ni envoyé.
 </section>
 </main>
-<footer class="meta">Intonation – chaînes d'intervalles · Mickael Le Van · version 3<br><span style="font-size:12px">Glyphes musicaux : police GNU FreeFont (FreeSerif).</span></footer>
+<footer class="meta">Intonation – chaînes d'intervalles · Mickael Le Van · version 4<br><span style="font-size:12px">Glyphes musicaux : police GNU FreeFont (FreeSerif).</span></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -257,15 +257,16 @@ function drawChain(){
   o.push(`<line x1="8" y1="${y}" x2="${W-8}" y2="${y}" stroke="var(--muted)" stroke-width="1.4"/>`);
   seq.forEach(([iv,d],i)=>{
     const k=2*i+1,x=x0+(i+.5)*step,ty=d>0?y-18:y+36,cy=ty-7,s=st[k]||{};
-    if(cur(k))o.push(`<rect x="${x-21}" y="${cy-15}" width="42" height="30" rx="15" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>`);
-    else if(s.ok)o.push(`<rect x="${x-21}" y="${cy-15}" width="42" height="30" rx="15" fill="none" stroke="var(--done)" stroke-width="2"/>`);
-    o.push(`<text x="${x}" y="${ty}" text-anchor="middle" font-family="var(--chord)" font-weight="700" font-size="21" fill="var(--green)">${iv}</text>`);
+    const c=cur(k),tc=c?'var(--hltxt)':s.ok?'var(--done)':'var(--ivl)';
+    if(c)o.push(`<rect x="${x-22}" y="${cy-16}" width="44" height="32" rx="16" fill="var(--hl)"/>`);
+    o.push(`<text x="${x}" y="${ty}" text-anchor="middle" font-family="var(--chord)" font-weight="700" font-size="21" fill="${tc}">${iv}</text>`);
     o.push(dots(k,x-5,d>0?cy-24:cy+24));
   });
   for(let i=0;i<n;i++){
     const k=2*i,x=x0+i*step,s=st[k]||{},col=s.ok?'var(--done)':'var(--cross)';
-    if(cur(k))o.push(`<circle cx="${x}" cy="${y}" r="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>`);
-    o.push(`<path d="M${x-6} ${y-6}L${x+6} ${y+6}M${x-6} ${y+6}L${x+6} ${y-6}" stroke="${col}" stroke-width="${s.ok?3:2.4}" stroke-linecap="round"/>`);
+    const c=cur(k);
+    if(c)o.push(`<circle cx="${x}" cy="${y}" r="15" fill="var(--hl)"/>`);
+    o.push(`<path d="M${x-6} ${y-6}L${x+6} ${y+6}M${x-6} ${y+6}L${x+6} ${y-6}" stroke="${c?'var(--hltxt)':col}" stroke-width="${s.ok||c?3:2.4}" stroke-linecap="round"/>`);
     o.push(dots(k,x-5,y+56));
   }
   $('chain').innerHTML=o.join('');
@@ -427,7 +428,9 @@ $('bStartNote').onclick=()=>{clearTimers();playNotes([notes[0].m],1.2,null,null)
 $('bHint').onclick=()=>{if(idx<notes.length){playNotes([notes[idx].m],1,null,null);}};
 $('bSing').onclick=()=>{if(sing.on||midiOn){stopSing();drawChain();}else startSing();};
 $('bReset').onclick=()=>{stopAll();reset();};
-$('theme').onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',t);store.set('theme',t);};
+function setThemeBtn(){const l=document.documentElement.getAttribute('data-theme')==='light';$('theme').textContent=l?'☾ Sombre':'☀ Clair';}
+$('theme').onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',t);store.set('theme',t);setThemeBtn();};
+setThemeBtn();
 // ---------- Installer / partager ----------
 const APP_URL=/github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/index\.html$/,''):'https://mlevan8395.github.io/intonation/';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
