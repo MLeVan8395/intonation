@@ -1,6 +1,6 @@
 # Intonation – chaînes d'intervalles
 
-Exercices d'intonation de la seconde à l'octave : chaque croix est une note, l'intervalle écrit au-dessus de la ligne se chante en montant, celui écrit en dessous en descendant.
+Exercices d'intonation de la seconde à l'octave : chaque croix est la note de départ, rechantée à chaque fois ; entre deux croix, on chante l'intervalle à partir de cette note (au-dessus de la ligne : en montant ; en dessous : en descendant), puis on revient sur la note de départ.
 
 ## Fonctions
 
