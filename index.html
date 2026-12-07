@@ -136,7 +136,10 @@ a{color:var(--accent)}
   <h2 id="lvlTitle"></h2>
   <p class="meta" id="lvlSub" style="margin:0 0 10px"></p>
   <div class="row" style="justify-content:space-between">
-    <div class="seg" id="exSeg"></div>
+    <div class="row">
+      <button class="primary" id="bNew">🎲 Nouvel exercice</button>
+      <label class="f" style="min-width:220px">Type d'exercice<select id="type"></select></label>
+    </div>
     <label class="f" style="min-width:200px">Note de départ<select id="start"></select></label>
   </div>
   <p class="lab" id="exLab"></p>
@@ -166,12 +169,71 @@ a{color:var(--accent)}
   <br>Le micro sert seulement à mesurer la hauteur, sur l'appareil : rien n'est enregistré ni envoyé.
 </section>
 </main>
-<footer class="meta">Intonation – chaînes d'intervalles · Mickael Le Van · version 4<br><span style="font-size:12px">Glyphes musicaux : police GNU FreeFont (FreeSerif).</span></footer>
+<footer class="meta">Intonation – chaînes d'intervalles · Mickael Le Van · version 5<br><span style="font-size:12px">Glyphes musicaux : police GNU FreeFont (FreeSerif).</span></footer>
 
 <script>
 const $=id=>document.getElementById(id);
 const mod=(a,n)=>((a%n)+n)%n;
-const DATA=[{"t": "Niveau 1 — Les secondes", "sub": "Nouveaux : ♭2  2", "lines": [{"lab": "♭2 et 2, surtout en montant", "seq": [["♭2", -1], ["2", 1], ["♭2", 1], ["2", -1], ["2", -1], ["♭2", 1], ["2", 1], ["2", 1], ["♭2", -1], ["2", 1]]}, {"lab": "♭2 et 2, surtout en descendant", "seq": [["2", -1], ["♭2", -1], ["2", -1], ["♭2", -1], ["2", 1], ["2", -1], ["♭2", 1], ["2", 1], ["♭2", -1], ["♭2", -1]]}, {"lab": "♭2 et 2 mélangées", "seq": [["♭2", 1], ["2", -1], ["♭2", 1], ["♭2", -1], ["♭2", -1], ["2", 1], ["♭2", -1], ["2", -1], ["♭2", -1], ["♭2", 1]]}, {"lab": "♭2 et 2 mélangées — enchaînement long", "seq": [["2", -1], ["♭2", -1], ["♭2", -1], ["2", 1], ["♭2", -1], ["2", 1], ["♭2", -1], ["♭2", -1], ["2", -1], ["2", 1], ["2", 1], ["♭2", 1]]}]}, {"t": "Niveau 2 — Les tierces", "sub": "Nouveaux : ♭3  3     ·     Déjà vus : ♭2  2", "lines": [{"lab": "♭3 et 3 toujours en montant (les autres en descendant)", "seq": [["2", -1], ["♭3", 1], ["3", 1], ["2", -1], ["3", 1], ["♭2", -1], ["2", -1], ["2", -1], ["3", 1], ["♭2", -1]]}, {"lab": "♭3 et 3 toujours en descendant (les autres en montant)", "seq": [["2", 1], ["♭3", -1], ["♭2", 1], ["♭3", -1], ["3", -1], ["2", 1], ["2", 1], ["3", -1], ["2", 1], ["♭2", 1]]}, {"lab": "♭3 et 3 dans les deux sens", "seq": [["♭3", -1], ["♭2", 1], ["3", 1], ["♭3", 1], ["♭2", 1], ["♭2", -1], ["♭3", -1], ["2", 1], ["2", 1], ["3", -1]]}, {"lab": "mélange avec les intervalles déjà vus — enchaînement long", "seq": [["2", 1], ["♭3", -1], ["♭3", -1], ["♭3", 1], ["3", -1], ["♭3", 1], ["3", 1], ["♭3", -1], ["2", -1], ["♭2", -1], ["3", 1], ["♭3", -1]]}]}, {"t": "Niveau 3 — La quarte juste", "sub": "Nouveaux : 4     ·     Déjà vus : ♭2  2  ♭3  3", "lines": [{"lab": "4 toujours en montant (les autres en descendant)", "seq": [["3", -1], ["♭3", -1], ["4", 1], ["4", 1], ["3", -1], ["♭3", -1], ["2", -1], ["♭2", -1], ["4", 1], ["4", 1]]}, {"lab": "4 toujours en descendant (les autres en montant)", "seq": [["3", 1], ["2", 1], ["♭2", 1], ["4", -1], ["3", 1], ["4", -1], ["♭3", 1], ["4", -1], ["4", -1], ["♭3", 1]]}, {"lab": "4 dans les deux sens", "seq": [["2", 1], ["4", -1], ["♭3", 1], ["4", 1], ["♭3", -1], ["2", -1], ["4", 1], ["2", 1], ["4", -1], ["4", -1]]}, {"lab": "mélange avec les intervalles déjà vus — enchaînement long", "seq": [["4", -1], ["♭2", -1], ["♭2", -1], ["2", 1], ["♭3", 1], ["4", -1], ["4", 1], ["3", -1], ["♭3", 1], ["3", 1], ["4", 1], ["♭3", -1]]}]}, {"t": "Niveau 4 — La quinte juste", "sub": "Nouveaux : 5     ·     Déjà vus : ♭2  2  ♭3  3  4", "lines": [{"lab": "5 toujours en montant (les autres en descendant)", "seq": [["2", -1], ["3", -1], ["5", 1], ["5", 1], ["♭3", -1], ["2", -1], ["4", -1], ["5", 1], ["3", -1], ["5", 1]]}, {"lab": "5 toujours en descendant (les autres en montant)", "seq": [["5", -1], ["3", 1], ["2", 1], ["4", 1], ["♭3", 1], ["5", -1], ["♭2", 1], ["5", -1], ["4", 1], ["5", -1]]}, {"lab": "5 dans les deux sens", "seq": [["3", -1], ["5", 1], ["5", -1], ["3", 1], ["5", 1], ["5", -1], ["3", -1], ["5", 1], ["4", 1], ["5", -1]]}, {"lab": "mélange avec les intervalles déjà vus — enchaînement long", "seq": [["2", 1], ["5", -1], ["♭2", -1], ["2", 1], ["5", 1], ["2", -1], ["2", -1], ["5", -1], ["3", 1], ["5", 1], ["♭3", -1], ["3", -1]]}]}, {"t": "Niveau 5 — Le triton", "sub": "Nouveaux : ♭5     ·     Déjà vus : ♭2  2  ♭3  3  4  5", "lines": [{"lab": "♭5 toujours en montant (les autres en descendant)", "seq": [["♭5", 1], ["4", -1], ["♭5", 1], ["2", -1], ["4", -1], ["♭2", -1], ["♭2", -1], ["3", -1], ["♭5", 1], ["♭5", 1]]}, {"lab": "♭5 toujours en descendant (les autres en montant)", "seq": [["5", 1], ["♭5", -1], ["♭5", -1], ["5", 1], ["♭2", 1], ["♭2", 1], ["3", 1], ["♭5", -1], ["4", 1], ["♭5", -1]]}, {"lab": "♭5 dans les deux sens", "seq": [["♭5", -1], ["♭5", 1], ["4", -1], ["♭3", 1], ["♭5", 1], ["3", -1], ["5", 1], ["♭5", -1], ["♭3", -1], ["♭5", -1]]}, {"lab": "mélange avec les intervalles déjà vus — enchaînement long", "seq": [["♭5", 1], ["♭5", -1], ["♭5", -1], ["2", 1], ["3", -1], ["♭3", 1], ["5", 1], ["3", -1], ["2", -1], ["4", 1], ["2", -1], ["4", -1]]}]}, {"t": "Niveau 6 — Les sixtes", "sub": "Nouveaux : ♭6  6     ·     Déjà vus : ♭2  2  ♭3  3  4  5  ♭5", "lines": [{"lab": "♭6 et 6 toujours en montant (les autres en descendant)", "seq": [["6", 1], ["♭2", -1], ["2", -1], ["6", 1], ["3", -1], ["2", -1], ["2", -1], ["6", 1], ["♭6", 1], ["♭5", -1]]}, {"lab": "♭6 et 6 toujours en descendant (les autres en montant)", "seq": [["6", -1], ["♭6", -1], ["♭2", 1], ["♭6", -1], ["6", -1], ["♭2", 1], ["6", -1], ["6", -1], ["4", 1], ["♭6", -1]]}, {"lab": "mélange avec les intervalles déjà vus", "seq": [["♭3", -1], ["♭5", -1], ["6", -1], ["6", -1], ["♭6", 1], ["2", -1], ["♭6", -1], ["2", 1], ["♭6", -1], ["5", 1]]}, {"lab": "mélange avec les intervalles déjà vus — enchaînement long", "seq": [["♭6", 1], ["3", -1], ["♭6", 1], ["♭6", 1], ["♭6", -1], ["♭3", 1], ["2", -1], ["♭3", 1], ["♭2", 1], ["2", -1], ["♭6", 1], ["6", 1]]}]}, {"t": "Niveau 7 — Les septièmes", "sub": "Nouveaux : ♭7  7     ·     Déjà vus : ♭2  2  ♭3  3  4  5  ♭5  ♭6  6", "lines": [{"lab": "♭7 et 7 toujours en montant (les autres en descendant)", "seq": [["4", -1], ["♭7", 1], ["7", 1], ["♭2", -1], ["♭2", -1], ["7", 1], ["7", 1], ["♭3", -1], ["♭7", 1], ["♭7", 1]]}, {"lab": "♭7 et 7 toujours en descendant (les autres en montant)", "seq": [["7", -1], ["7", -1], ["♭7", -1], ["♭7", -1], ["♭2", 1], ["♭5", 1], ["7", -1], ["7", -1], ["♭3", 1], ["♭2", 1]]}, {"lab": "mélange avec les intervalles déjà vus", "seq": [["7", -1], ["3", 1], ["4", -1], ["♭6", -1], ["♭2", 1], ["♭7", -1], ["3", -1], ["7", -1], ["♭3", 1], ["♭3", 1]]}, {"lab": "mélange avec les intervalles déjà vus — enchaînement long", "seq": [["7", -1], ["7", -1], ["4", 1], ["6", -1], ["4", 1], ["2", 1], ["7", -1], ["♭7", -1], ["2", -1], ["4", 1], ["7", -1], ["♭5", 1]]}]}, {"t": "Niveau 8 — L'octave", "sub": "Nouveaux : 8     ·     Déjà vus : ♭2  2  ♭3  3  4  5  ♭5  ♭6  6  ♭7  7", "lines": [{"lab": "8 toujours en montant (les autres en descendant)", "seq": [["8", 1], ["♭2", -1], ["8", 1], ["2", -1], ["2", -1], ["8", 1], ["♭3", -1], ["3", -1], ["8", 1], ["4", -1]]}, {"lab": "8 toujours en descendant (les autres en montant)", "seq": [["8", -1], ["♭3", 1], ["8", -1], ["8", -1], ["4", 1], ["3", 1], ["♭3", 1], ["2", 1], ["2", 1], ["8", -1]]}, {"lab": "mélange avec les intervalles déjà vus", "seq": [["7", -1], ["8", -1], ["2", -1], ["8", -1], ["8", -1], ["♭2", 1], ["♭3", -1], ["♭5", -1], ["4", 1], ["7", -1]]}, {"lab": "mélange avec les intervalles déjà vus — enchaînement long", "seq": [["8", 1], ["3", 1], ["2", -1], ["3", 1], ["5", 1], ["♭2", 1], ["♭5", 1], ["6", 1], ["♭7", 1], ["2", -1], ["8", 1], ["8", 1]]}]}, {"t": "Niveau 9 — Révision générale", "sub": "Tous les intervalles, de ♭2 à 8", "lines": [{"lab": "petits et moyens intervalles privilégiés", "seq": [["♭2", 1], ["8", 1], ["♭2", 1], ["4", -1], ["♭2", 1], ["2", -1], ["♭2", -1], ["2", 1], ["2", 1], ["♭7", 1], ["♭2", -1], ["3", 1]]}, {"lab": "grands sauts fréquents", "seq": [["♭2", -1], ["7", 1], ["♭7", 1], ["7", 1], ["♭5", 1], ["3", -1], ["6", 1], ["♭6", 1], ["♭6", 1], ["♭3", 1], ["♭2", -1], ["♭3", 1]]}, {"lab": "tous intervalles — enchaînement long", "seq": [["♭5", 1], ["♭6", -1], ["2", -1], ["6", 1], ["5", 1], ["5", 1], ["2", 1], ["♭5", -1], ["6", 1], ["♭2", 1], ["5", 1], ["♭5", -1]]}, {"lab": "tous intervalles — enchaînement long", "seq": [["2", -1], ["♭7", 1], ["2", 1], ["♭3", -1], ["8", 1], ["6", 1], ["5", 1], ["♭5", 1], ["5", 1], ["♭2", 1], ["8", 1], ["2", 1]]}]}];
+/* ---------- Générateur d'exercices ----------
+   Chaque intervalle part de la note de départ (croix) : l'ambitus d'une chaîne = plus grand intervalle montant + plus grand descendant (≤ 17 demi-tons, pour tenir dans toutes les tessitures). */
+const SEMI0={"♭2":1,"2":2,"♭3":3,"3":4,"4":5,"♭5":6,"5":7,"♭6":8,"6":9,"♭7":10,"7":11,"8":12};
+const ALL=Object.keys(SEMI0);
+const LV=[
+ {t:'Les secondes',nw:['♭2','2']},{t:'Les tierces',nw:['♭3','3']},{t:'La quarte juste',nw:['4']},
+ {t:'La quinte juste',nw:['5']},{t:'Le triton',nw:['♭5']},{t:'Les sixtes',nw:['♭6','6']},
+ {t:'Les septièmes',nw:['♭7','7']},{t:"L'octave",nw:['8']},{t:'Révision générale',nw:[],rev:true}];
+{let k=[];LV.forEach(L=>{L.kn=k.slice();k=k.concat(L.nw);});}
+let seed=1;
+function rnd(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+const both=(a,w)=>a.flatMap(iv=>[[iv,1,w],[iv,-1,w]]);
+function genLine(moves,len,need,span=17){
+  for(let t=0;t<30000;t++){
+    const seq=[];let up=0,dn=0,ok=true;
+    for(let i=0;i<len;i++){
+      const c=[],L=seq.length;
+      for(const [iv,d,w] of moves){
+        if(Math.max(up,d>0?SEMI0[iv]:0)+Math.max(dn,d<0?SEMI0[iv]:0)>span)continue;
+        if(L>=2&&seq[L-1][0]===iv&&seq[L-1][1]===d&&seq[L-2][0]===iv&&seq[L-2][1]===d)continue; // pas 3 fois de suite le même
+        if(L&&seq[L-1][0]===iv&&seq[L-1][1]===-d&&rnd()<.6)continue;
+        c.push([iv,d,w]);
+      }
+      if(!c.length){ok=false;break;}
+      let r=rnd()*c.reduce((a,x)=>a+x[2],0),m=c[c.length-1];
+      for(const x of c){r-=x[2];if(r<=0){m=x;break;}}
+      seq.push([m[0],m[1]]);if(m[1]>0)up=Math.max(up,SEMI0[m[0]]);else dn=Math.max(dn,SEMI0[m[0]]);
+    }
+    if(!ok)continue;
+    if(need){const [set,n]=need;if(seq.filter(s=>set.includes(s[0])).length<n||!set.every(x=>seq.some(s=>s[0]===x)))continue;}
+    let ch=0;for(let i=1;i<seq.length;i++)if(seq[i][1]!==seq[i-1][1])ch++;
+    if(ch<3)continue;
+    return seq;
+  }
+  return null;
+}
+function typesOf(l){
+  const L=LV[l],nw=L.nw,kn=L.kn,nm=nw.join(' et ');
+  if(L.rev){const sm=ALL.slice(0,7),bg=ALL.slice(7);return [
+    ['petits et moyens intervalles privilégiés',both(sm,2).concat(both(bg,1)),12,null],
+    ['grands sauts fréquents',both(sm,1).concat(both(bg,2)),12,null],
+    ['tous les intervalles — enchaînement long',both(ALL,1),12,null]];}
+  if(!kn.length)return [
+    ['♭2 et 2, surtout en montant',[['♭2',1,3],['2',1,3],['♭2',-1,1],['2',-1,1]],10,null],
+    ['♭2 et 2, surtout en descendant',[['♭2',-1,3],['2',-1,3],['♭2',1,1],['2',1,1]],10,null],
+    ['♭2 et 2 mélangées',both(nw,1),10,null],
+    ['♭2 et 2 mélangées — enchaînement long',both(nw,1),12,null]];
+  const big=l>=5,near=kn.filter(k=>Math.abs(SEMI0[k]-SEMI0[nw[0]])<=3);
+  return [
+    [nm+' toujours en montant (les autres en descendant)',nw.map(v=>[v,1,3]).concat(kn.map(v=>[v,-1,1])),10,[nw,4]],
+    [nm+' toujours en descendant (les autres en montant)',nw.map(v=>[v,-1,3]).concat(kn.map(v=>[v,1,1])),10,[nw,4]],
+    big?['mélange avec les intervalles déjà vus',both(nw,2).concat(both(kn,1)),10,[nw,3]]
+       :[nm+' dans les deux sens',both(nw,4).concat(both(near.length?near:kn.slice(-2),1)),10,[nw,5]],
+    ['mélange avec les intervalles déjà vus — enchaînement long',both(nw,1.5).concat(both(kn,1)),12,[nw,3]]];
+}
+let curType=0,curSeed=1,curSeq=[],lastType=-1;
+function makeEx(type,sd){
+  const T=typesOf(lvl);curType=Math.min(type,T.length-1);curSeed=sd>>>0;seed=curSeed;
+  const [,mv,len,need]=T[curType];curSeq=genLine(mv,len,need)||genLine(mv,len,null);
+}
 const GLYPH={"treble": {"d": "M434 2Q464 -103 464 -170Q464 -223 427.0 -257.0Q390 -291 337 -291Q287 -291 250.0 -261.5Q213 -232 213 -190Q213 -160 233.5 -133.5Q254 -107 283.5 -107.0Q313 -107 331.5 -128.5Q350 -150 350 -178Q350 -240 280 -240Q298 -268 338 -268Q353 -268 368.5 -263.5Q384 -259 401.0 -248.0Q418 -237 428.5 -213.5Q439 -190 439 -157Q439 -136 411 -6Q389 -12 356 -12Q259 -12 189.5 60.0Q120 132 120 232Q120 267 131.5 303.0Q143 339 157.5 366.5Q172 394 200.5 428.5Q229 463 248.5 483.5Q268 504 303 539Q280 621 280 689Q280 779 313.0 839.5Q346 900 379 900Q389 900 401.5 887.0Q414 874 426.0 851.0Q438 828 446.5 790.5Q455 753 455 710Q455 551 342 447L368 329Q384 332 397 332Q458 332 500.0 282.5Q542 233 542 162Q542 44 434 2ZM426 746Q426 801 394 801Q358 801 333.0 748.0Q308 695 308 630Q308 588 321 557Q359 580 392.5 639.5Q426 699 426 746ZM498 128Q498 183 466.0 216.0Q434 249 383 249L428 23Q498 52 498 128ZM407 17 361 247Q334 241 311.5 214.0Q289 187 289 158Q289 143 295.0 128.5Q301 114 309.5 104.0Q318 94 327.0 86.0Q336 78 342.0 74.5Q348 71 348 71L340 66Q307 75 277.5 106.0Q248 137 248 184Q248 231 277.5 270.5Q307 310 343 323L325 430Q168 299 168 177Q168 104 223.0 55.0Q278 6 348 6Q365 6 407 17Z", "upm": 1000}, "qrest": {"d": "M55 208Q55 242 77.5 260.0Q100 278 130 278Q150 278 178 267L65 415Q145 487 145 544Q145 589 91 658H136L264 502Q181 404 181 356Q181 310 259 217L243 194Q203 217 176 217Q140 217 140.0 173.0Q140 129 179 84L165 62Q55 144 55 208Z", "upm": 1000}, "erest": {"d": "M136 443Q152 443 175.0 466.5Q198 490 213 511H234L138 166H101L173 426Q126 402 97.0 402.0Q68 402 43.5 422.5Q19 443 19 473Q19 495 35.0 513.5Q51 532 79 532Q106 532 122.0 513.5Q138 495 138 473Q138 458 131 445Q135 443 136 443Z", "upm": 1000}, "sharp": {"d": "M647 1497H693L698 1492V1188L817 1248L820 1246V1105Q817 1098 698 1038V665L820 720V585Q819 581 698 514V217L693 213H647L642 217V490L354 350V4L349 0H307L302 4V325L173 265V407Q173 413 302 473V852H300L173 796V935L302 1000V1287L307 1291H349L354 1287V1025L642 1159V1492ZM354 874V497L642 636V1008Z", "upm": 2048}, "flat": {"d": "M187 1497H232L237 1491V530H240Q410 767 555 767Q782 764 802 507Q773 82 184 -6L181 -3V1491ZM237 423V68Q655 167 655 472Q656 485 656 497Q656 645 507 653Q388 653 237 423Z", "upm": 2048}, "bass": {"d": "M564 704Q582 704 594.5 691.0Q607 678 607.0 661.0Q607 644 593.0 631.0Q579 618 563 618Q521 618 521 663Q521 681 534.0 692.5Q547 704 564 704ZM607 469Q607 450 594.0 437.0Q581 424 564 424Q521 424 521 469Q521 485 533.5 498.0Q546 511 564.0 511.0Q582 511 594.5 497.0Q607 483 607 469ZM285 757Q366 757 421.0 701.5Q476 646 476 569Q476 531 465.5 495.0Q455 459 432.0 426.5Q409 394 386.0 367.0Q363 340 326.0 313.0Q289 286 264.0 267.5Q239 249 196.5 226.0Q154 203 135.5 193.5Q117 184 80 166L75 182Q76 183 102.0 200.0Q128 217 144.0 227.5Q160 238 191.5 263.0Q223 288 244.0 309.5Q265 331 291.5 363.5Q318 396 334.0 427.0Q350 458 361.5 498.0Q373 538 373 578Q373 735 262 735Q225 735 199.0 725.5Q173 716 161.5 702.0Q150 688 145.0 677.5Q140 667 140 659Q140 644 160 644Q168 644 179.0 647.5Q190 651 194 651Q221 651 239.0 634.0Q257 617 257 592Q257 563 235.0 544.0Q213 525 183 525Q144 525 119.0 548.0Q94 571 94 607Q94 673 150.5 715.0Q207 757 285 757Z", "upm": 1000}, "natural": {"d": "M324 -273 280 -290V3L56 -87V656L99 675V344L324 433ZM280 93V328L99 254V19Z", "upm": 1000}};
 const SEMI={"♭2":1,"2":2,"♭3":3,"3":4,"4":5,"♭5":6,"5":7,"♭6":8,"6":9,"♭7":10,"7":11,"8":12};
 const DEG={"♭2":1,"2":1,"♭3":2,"3":2,"4":3,"♭5":4,"5":4,"♭6":5,"6":5,"♭7":6,"7":6,"8":7};
@@ -199,18 +261,17 @@ const accTxt=a=>a===1?'♯':a===-1?'♭':a===2?'𝄪':a===-2?'♭♭':'';
 const noteName=n=>LET[mod(n.p,7)]+accTxt(n.a)+(Math.floor(n.p/7)-1);
 
 // ---------- État ----------
-let lvl=0,ex=0,notes=[],ivs=[],idx=0,st=[],voice=VOICES[0],lastSung=null;
-const seqOf=()=>DATA[lvl].lines[ex].seq;
+let lvl=0,notes=[],ivs=[],idx=0,st=[],voice=VOICES[0],lastSung=null;
+const seqOf=()=>curSeq;
 /* Chaque croix = la note de départ (note repère), rechantée à chaque fois ; chaque intervalle se chante à partir d'elle. */
 function offsets(){const o=[0];for(const [iv,d] of seqOf())o.push(d*SEMI[iv]);return o;}
 
 // ---------- Menus ----------
-DATA.forEach((b,i)=>$('level').add(new Option('Niveau '+(i+1),i)));
+LV.forEach((b,i)=>$('level').add(new Option('Niveau '+(i+1),i)));
 VOICES.forEach(v=>$('voice').add(new Option(v.n,v.id)));
 $('level').value=store.get('level','0');$('voice').value=store.get('voice','enfant');
 ['input','tol','tempo'].forEach(k=>{const v=store.get(k,null);if(v!==null)$(k).value=v;});
 $('octave').checked=store.get('octave','1')==='1';$('giveStart').checked=store.get('giveStart','1')==='1';
-for(let i=0;i<4;i++){const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{ex=i;loadEx();};$('exSeg').appendChild(b);}
 
 function startOptions(){
   const o=offsets(),mn=Math.min(...o),mx=Math.max(...o),[lo,hi]=voice.r;
@@ -233,12 +294,22 @@ function buildNotes(){
   const ref=spell(+$('start').value);notes=[ref];ivs=[null];
   for(const [iv,d] of seqOf()){notes.push(stepNote(ref,iv,d),ref);ivs.push([iv,d],null);}
 }
+function fillTypes(){
+  const sel=$('type');sel.innerHTML='';sel.add(new Option('Au hasard','-1'));
+  typesOf(lvl).forEach((t,i)=>sel.add(new Option(t[0],i)));
+}
+/* Nouvel exercice : type choisi (ou au hasard, différent du précédent) et nouvelle graine */
+function newEx(type,sd){
+  const n=typesOf(lvl).length;
+  if(type===undefined){const v=+$('type').value;if(v>=0)type=v;else{do{type=Math.floor(Math.random()*n);}while(n>1&&type===lastType);}}
+  lastType=type;makeEx(type,sd===undefined?Math.floor(Math.random()*4294967296):sd);loadEx();
+}
 function loadEx(keepStart){
   stopAll();
   voice=VOICES.find(v=>v.id===$('voice').value)||VOICES[0];
-  const B=DATA[lvl];$('lvlTitle').textContent=B.t;$('lvlSub').textContent=B.sub;
-  [...$('exSeg').children].forEach((b,i)=>b.classList.toggle('on',i===ex));
-  $('exLab').textContent='Exercice '+(ex+1)+' : '+B.lines[ex].lab;
+  const L=LV[lvl];$('lvlTitle').textContent='Niveau '+(lvl+1)+' — '+L.t;
+  $('lvlSub').textContent=L.rev?'Tous les intervalles, de ♭2 à 8':'Nouveaux : '+L.nw.join('  ')+(L.kn.length?'   ·   Déjà vus : '+L.kn.join('  '):'');
+  $('exLab').textContent='Exercice : '+typesOf(lvl)[curType][0];
   if(!keepStart)fillStart();
   if(typeof renderShare==='function'&&!$('shareCard').hidden)renderShare();
   buildNotes();reset();
@@ -395,9 +466,9 @@ function finish(){
   stopSing();drawChain();
   $('result').hidden=false;
   $('result').innerHTML=(first===n?'Bravo, sans faute ! ':'Chaîne terminée. ')+`${first} note${first>1?'s':''} sur ${n} juste${first>1?'s':''} du premier coup.`+
-    ` <button id="bNext" style="margin-left:8px">Exercice suivant →</button>`;
+    ` <button id="bNext" style="margin-left:8px">🎲 Nouvel exercice</button>`;
   $('det').open=true;
-  $('bNext').onclick=()=>{if(ex<3){ex++;}else if(lvl<DATA.length-1){lvl++;ex=0;$('level').value=lvl;store.set('level',lvl);}loadEx();};
+  $('bNext').onclick=()=>newEx();
 }
 
 // ---------- Contrôleur MIDI ----------
@@ -417,7 +488,9 @@ function onMidi(e){
 }
 
 // ---------- Événements ----------
-$('level').onchange=()=>{lvl=+$('level').value;ex=0;store.set('level',lvl);loadEx();};
+$('level').onchange=()=>{lvl=+$('level').value;store.set('level',lvl);lastType=-1;fillTypes();newEx();};
+$('bNew').onclick=()=>newEx();
+$('type').onchange=()=>newEx();
 $('voice').onchange=()=>{store.set('voice',$('voice').value);loadEx();};
 $('start').onchange=()=>{stopAll();buildNotes();reset();};
 ['input','tol','tempo'].forEach(k=>$(k).onchange=()=>{store.set(k,$(k).value);if(k==='input'){stopAll();if($(k).value==='midi')startMidi();else $('midiInfo').hidden=true;}});
@@ -440,13 +513,13 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();askInstall=
 window.addEventListener('appinstalled',()=>{$('bInstall').hidden=true;$('installCard').hidden=true;});
 $('bInstall').onclick=async()=>{if(askInstall){askInstall.prompt();try{await askInstall.userChoice;}catch(e){}askInstall=null;}else{$('shareCard').hidden=true;$('installCard').hidden=false;$('installCard').scrollIntoView({behavior:'smooth'});}};
 $('installClose').onclick=()=>$('installCard').hidden=true;
-const exURL=()=>APP_URL+'#niveau'+(lvl+1)+'-ex'+(ex+1);
+const exURL=()=>APP_URL+'#n'+(lvl+1)+'-t'+(curType+1)+'-'+curSeed.toString(36);
 let qrLib=null;function loadQR(){return qrLib||(qrLib=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='lib/qrcode.js';s.onload=()=>ok(window.qrcode);s.onerror=ko;document.head.appendChild(s);}));}
 async function drawQR(el,url,label){el.innerHTML='';try{const q=(await loadQR())(0,'L');q.addData(url,'Byte');q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})+'<span class="lbl">'+label+'</span>';}catch(e){el.innerHTML='<span class="meta">QR code indisponible.</span>';}}
 async function shareOrCopy(data,msg){try{if(navigator.share){await navigator.share(data);return;}}catch(e){if(e.name==='AbortError')return;}
   try{await navigator.clipboard.writeText(data.url);msg.textContent='Lien copié : colle-le dans un message ou un mail.';}catch(e){msg.textContent=data.url;}}
 async function copyLink(url,msg){try{await navigator.clipboard.writeText(url);msg.textContent='Lien copié.';}catch(e){msg.textContent=url;}}
-const exName=()=>'le niveau '+(lvl+1)+', exercice '+(ex+1);
+const exName=()=>'cet exercice du niveau '+(lvl+1)+' (le même pour tout le monde)';
 function renderShare(){$('shAppMsg').textContent='';$('shExMsg').textContent='';$('shExNm').textContent=exName();
   drawQR($('qrApp'),APP_URL,"Ouvrir l'appli Intonation");drawQR($('qrEx'),exURL(),'Ouvrir cet exercice');}
 $('bShare').onclick=()=>{$('installCard').hidden=true;const c=$('shareCard');c.hidden=!c.hidden;if(!c.hidden){renderShare();c.scrollIntoView({behavior:'smooth'});}};
@@ -457,9 +530,12 @@ $('shEx').onclick=()=>shareOrCopy({title:'Intonation',text:'À travailler : '+ex
 $('cpEx').onclick=()=>copyLink(exURL(),$('shExMsg'));
 
 lvl=+$('level').value||0;
-{const h=location.hash.match(/niveau(\d+)-ex(\d+)/);if(h){const l=+h[1]-1,e=+h[2]-1;if(DATA[l]&&e>=0&&e<4){lvl=l;ex=e;$('level').value=l;}}}
+
 if($('input').value==='midi')startMidi();
-loadEx();
+fillTypes();
+{const h=location.hash.match(/^#n(\d+)-t(\d+)-([0-9a-z]+)$/);
+ if(h&&LV[+h[1]-1]){lvl=+h[1]-1;$('level').value=lvl;fillTypes();newEx(+h[2]-1,parseInt(h[3],36));}
+ else newEx();}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 </script>
 </body>

@@ -4,7 +4,7 @@ Exercices d'intonation de la seconde à l'octave : chaque croix est la note de d
 
 ## Fonctions
 
-- 9 niveaux de 4 chaînes (secondes, tierces, quarte, quinte, triton, sixtes, septièmes, octave, révision), les mêmes que la fiche PDF.
+- 9 niveaux (secondes, tierces, quarte, quinte, triton, sixtes, septièmes, octave, révision) : un nouvel exercice est généré à chaque fois, au hasard ou selon le type choisi ; le lien de partage redonne exactement le même exercice.
 - **Écouter** chaque chaîne (tempo lent, modéré, rapide).
 - **Chanter au micro** : l'appli donne la note de départ, mesure la justesse de chaque note (jauge trop bas / juste / trop haut) et passe à la suivante quand la note est juste. Tolérance réglable, octave acceptée en option.
 - **Contrôleur MIDI** : la chaîne peut aussi se jouer au clavier.
