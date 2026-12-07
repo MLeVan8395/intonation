@@ -13,3 +13,4 @@ Contact : Mickael Le Van, via GitHub (@MLeVan8395).
 Les éléments suivants ne sont pas couverts par la mention ci-dessus et restent soumis à leur propre licence :
 
 - Glyphes musicaux : police GNU FreeFont (FreeSerif), selon son exception de police.
+- Génération des QR codes : qrcode.js de Kazuhiko Arase (licence MIT).
